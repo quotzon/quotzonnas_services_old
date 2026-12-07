@@ -1,0 +1,38 @@
+# Environment files with real secrets
+.env
+*.env
+.env.*
+!.env.example
+!*.env.example
+
+# TLS certificates, private keys, and ACME accounts
+certs/
+**/certs/
+acme/
+**/acme/
+*.key
+*.pem
+*.crt
+*.cer
+*.csr
+*.p12
+*.pfx
+
+# Auto-generated proxy config & backups
+nginx-proxy/local-config/default.conf
+cloud/backup*/
+*.old
+*-old.*
+*.save
+*.bak
+
+# Logs, database dumps, and archives
+*.log
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.sql
+*.sql.*
+*.dump
+*.zfs

@@ -1,0 +1,22 @@
+version: '2'
+
+networks:
+  docker0:
+    external: true
+    name: docker0
+
+services:
+  nginx-local:
+    restart: always
+    image: nginx:alpine
+    expose:
+      - 80
+      - 443
+    environment:
+      - "VIRTUAL_HOST=nas.quotzon.space"
+      - "LETSENCRYPT_HOST=nas.quotzon.space"
+      - "LETSENCRYPT_EMAIL=${LETSENCRYPT_EMAIL}"
+    volumes:
+      - ./local-config:/etc/nginx/conf.d
+    networks:
+      - docker0
